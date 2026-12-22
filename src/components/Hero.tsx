@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import AnimatedBackground from './AnimatedBackground';
-import { ChevronDown, Play } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 // Featured project for hero section
@@ -60,6 +60,7 @@ const Hero = () => {
             loop 
             playsInline
             className="w-full h-full object-cover"
+            aria-hidden="true"
           >
             <source src="/videos/showreel.mp4" type="video/mp4" />
             {/* Fallback image */}
@@ -71,19 +72,30 @@ const Hero = () => {
           </video>
         </div>
 
-        {/* Video placeholder overlay */}
-        <div className="absolute inset-0 z-5 flex items-center justify-center">
-          <div className="w-64 h-36 bg-black/50 backdrop-blur-sm border border-white/20 rounded-lg flex items-center justify-center group hover:bg-black/60 transition-all duration-300 cursor-pointer">
-            <div className="text-center">
-              <Play className="w-8 h-8 text-white/80 mx-auto mb-2 group-hover:scale-110 transition-transform" />
-              <p className="text-white/80 text-sm font-medium">Director's Reel</p>
-              <p className="text-white/60 text-xs mt-1">Playing</p>
+        {/* Clear positioning for hiring teams, preserving the showreel background. */}
+        <div className="absolute inset-0 z-10 flex items-center justify-center px-6 bg-black/60">
+          <div className="max-w-4xl text-center">
+            <p className="text-sm md:text-base tracking-widest uppercase text-gray-300 mb-4">Jovith Tellis · Bengaluru, India</p>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-medium text-white leading-tight">
+              Creative Lead &amp; Video Editor
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-gray-200">Social media content · Motion graphics · AI video</p>
+            <p className="mt-4 max-w-xl mx-auto text-sm md:text-base text-gray-300">
+              8+ years creating brand films, product explainers and digital content. Open to remote opportunities worldwide.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a href="#work" className="px-6 py-3 rounded-lg bg-white text-black font-medium hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-white">
+                View selected work
+              </a>
+              <a href="#contact" className="px-6 py-3 rounded-lg border border-white/60 text-white font-medium hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">
+                Get in touch
+              </a>
             </div>
           </div>
         </div>
-        
+
         {/* Scroll down indicator */}
-        <div className="absolute bottom-8 left-0 right-0 z-10 flex justify-center animate-bounce">
+        <div className="absolute bottom-8 left-0 right-0 z-20 flex justify-center animate-bounce">
           <button 
             onClick={scrollToWork}
             className="w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center border border-white/30"

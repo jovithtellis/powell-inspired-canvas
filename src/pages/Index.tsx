@@ -17,7 +17,7 @@ const Index = () => {
   const [showGuide, setShowGuide] = useState(false);
   
   useEffect(() => {
-    document.title = 'Jovith Tellis - Creative Director & Filmmaker';
+    document.title = 'Jovith Tellis | Creative Lead & Video Editor';
 
     // Initialize animation observers
     const observer = new IntersectionObserver(

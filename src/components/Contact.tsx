@@ -7,8 +7,10 @@ import { Separator } from '@/components/ui/separator';
 const Contact = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Add form submission logic here
-    console.log('Form submitted');
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent('Portfolio inquiry from ' + data.get('name'));
+    const body = encodeURIComponent(String(data.get('message')) + '\n\nReply to: ' + data.get('email'));
+    window.location.href = 'mailto:jovithozzy@gmail.com?subject=' + subject + '&body=' + body;
   };
 
   return (
@@ -24,12 +26,12 @@ const Contact = () => {
             <h2 className="text-3xl md:text-4xl font-medium mb-4 text-white">Get in Touch</h2>
             <p className="text-gray-300 max-w-xl mb-8">
               Have a project in mind? Let's discuss how I can help bring your ideas to life. 
-              Feel free to reach out via the form or directly to my email.
+              Email me directly or draft a message with the form below.
             </p>
             
             <div className="mb-12">
               <p className="text-lg mb-2 font-medium text-white">Contact Info</p>
-              <a href="jovithozzy@gmail.com" className="hover-underline text-gray-300 block mb-1">
+              <a href="mailto:jovithozzy@gmail.com" className="hover-underline text-gray-300 block mb-1">
                 jovithozzy@gmail.com
               </a>
               <a href="tel:+919741808728" className="hover-underline text-gray-300">
@@ -67,6 +69,7 @@ const Contact = () => {
                 <input
                   type="text"
                   id="name"
+                  name="name"
                   className="w-full px-4 py-3 border-b border-gray-700 focus:border-gray-300 focus:outline-none bg-transparent transition-colors text-gray-100"
                   placeholder="Your name"
                   required
@@ -80,6 +83,7 @@ const Contact = () => {
                 <input
                   type="email"
                   id="email"
+                  name="email"
                   className="w-full px-4 py-3 border-b border-gray-700 focus:border-gray-300 focus:outline-none bg-transparent transition-colors text-gray-100"
                   placeholder="Your email address"
                   required
@@ -92,6 +96,7 @@ const Contact = () => {
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={5}
                   className="w-full px-4 py-3 border-b border-gray-700 focus:border-gray-300 focus:outline-none bg-transparent transition-colors resize-none text-gray-100"
                   placeholder="Tell me about your project..."
@@ -100,7 +105,7 @@ const Contact = () => {
               </div>
               
               <Button type="submit" className="px-8 py-6 bg-transparent hover:bg-black text-white rounded-none w-full md:w-auto border border-white/30 hover:border-white/60 bg-gradient-to-r from-transparent via-gray-800 to-transparent">
-                Send Message
+                Open Email Draft
               </Button>
             </form>
           </div>

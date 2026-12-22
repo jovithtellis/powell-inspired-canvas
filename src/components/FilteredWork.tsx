@@ -24,7 +24,7 @@ const allProjects = [
   { title: "Digitate", description: "Digitate’s brand video uses high-impact SFX, trailer-style visuals, and AI-driven design to spotlight ignio™ and its enterprise-scale autonomous automation capabilities.", category: "Brand videos", youtubeUrl: "https://youtu.be/8-zs1MUfrnE?si=fAF8Cmgu5F4-bb6c", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Digitate%20brand%20video.png" },
   { title: "Ali Abdaal", description: "This demo video for Ali Abdaal showcases a journalling workflow through sleek animations and engaging storytelling, highlighting the power of reflective writing for productivity and clarity.", category: "Social Media videos", youtubeUrl: "https://youtu.be/YSjOV32ZsOQ?si=dxRFOVyro9k7AGe3", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Ali%20Abdaal.png" },
   { title: "Internet Monster", description: "Skytrip’s Internet Monster brings 2D animation and music together in a vibrant, surreal video that fuses bold visuals with an electrifying soundscape.", category: "Music Videos", youtubeUrl: "https://youtu.be/jOYaRP9UCdQ?si=sOaeeVui7U4VMK16", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Internet%20monster.png" },
-  { title: "Gelo re Gelo", description: "Gelo Re Gelo” by Godgodo, directed by Jovith Tellis, is a vibrant in-house production that blends local textures and cinematic energy to bring the song’s coastal vibe to life.", category: "Music Videos", youtubeUrl: "https://youtu.be/EcRRVC9K5c8?si=g19ehMl-u_YC-c90", imageSrc: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1000" },
+  { title: "Gelo re Gelo", description: "Gelo Re Gelo by Godgodo, directed by Jovith Tellis, is an independent artist project and vibrant in-house production that blends local textures and cinematic energy to bring the song’s coastal vibe to life.", category: "Music Videos", youtubeUrl: "https://youtu.be/EcRRVC9K5c8?si=g19ehMl-u_YC-c90", imageSrc: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1000" },
   { title: "Airo", description: "Airo’s brand video combines sleek 3D design and dynamic animation to showcase the brand’s innovation and vision with a modern cinematic touch.", category: "Brand videos", youtubeUrl: "https://youtu.be/CUGA17iEqFk?si=NoQwfSVISbjzU4zb", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Airo%20brand%20video.png" },
   { title: "Infosys Smart Spaces", description: "Infosys Smart Spaces comes alive through 2D animation and multimedia edits, showcasing intelligent, connected environments with a sleek and modern storytelling style.", category: "2D animation", youtubeUrl: "https://youtu.be/bYL6RuLZmiM?si=BIY4H3EwsxmczfjE", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Infosys%20smart%20spaces.png" },
   { title: "Women's Day", description: "Directed, shot, and edited by Jovith Tellis, this Women’s Day film blends Maya Angelou’s powerful poetry with Bharatanatyam performance to create a moving visual tribute to strength and grace.", category: "Music Videos", youtubeUrl: "https://youtu.be/XECStwGt65E?si=jfS7ZGbBFoUFA2-b", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Ruth.png" },
@@ -223,6 +223,7 @@ const FilteredWork = () => {
                     {/* Close button */}
                     <button
                       onClick={() => setExpandedProject(null)}
+                      aria-label={"Close " + project.title + " video"}
                       className="absolute top-4 right-4 w-10 h-10 bg-black/60 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-black/80 transition-all duration-300 z-10"
                     >
                       <X size={20} className="text-white" />
@@ -231,8 +232,17 @@ const FilteredWork = () => {
                 ) : (
                   /* Thumbnail View */
                   <div 
-                    className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8"
+                    className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={"Play " + project.title}
                     onClick={() => toggleProjectExpansion(project.title)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleProjectExpansion(project.title);
+                      }
+                    }}
                   >
                     {/* Thumbnail Section */}
                     <div className="lg:col-span-3 order-1 lg:order-1">

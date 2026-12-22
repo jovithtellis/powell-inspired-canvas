@@ -56,6 +56,8 @@ const Navbar = () => {
             variant="ghost" 
             size="sm" 
             className="md:hidden text-white" 
+            aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
