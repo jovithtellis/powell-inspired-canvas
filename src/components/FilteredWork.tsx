@@ -23,6 +23,8 @@ const allProjects = [
   { title: "TechM Sentindra", description: "Tech Mahindra’s Sentindra walkthrough unveils its next-gen, AI-enhanced virtual SOC built on Microsoft Sentinel to deliver unified global threat detection, orchestration, and robust security insights.", category: "SaaS explainer videos", youtubeUrl: "https://youtu.be/19wGKWYLslw?si=M1076CGGLPYiztN9", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/TechM%20sentindra.png" },
   { title: "Digitate", description: "Digitate’s brand video uses high-impact SFX, trailer-style visuals, and AI-driven design to spotlight ignio™ and its enterprise-scale autonomous automation capabilities.", category: "Brand videos", youtubeUrl: "https://youtu.be/8-zs1MUfrnE?si=fAF8Cmgu5F4-bb6c", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Digitate%20brand%20video.png" },
   { title: "Ali Abdaal", description: "This demo video for Ali Abdaal showcases a journalling workflow through sleek animations and engaging storytelling, highlighting the power of reflective writing for productivity and clarity.", category: "Social Media videos", youtubeUrl: "https://youtu.be/YSjOV32ZsOQ?si=dxRFOVyro9k7AGe3", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Ali%20Abdaal.png" },
+  { title: "Ye Re Ye Re", description: "Godgodo independent music video, directed and co-edited by Jovith Tellis. The official video has surpassed 1 million YouTube views.", category: "Music Videos", youtubeUrl: "https://www.youtube.com/watch?v=jDTG6JVHrng", imageSrc: "https://i.ytimg.com/vi/jDTG6JVHrng/hqdefault.jpg" },
+  { title: "Ful", description: "Godgodo's vampire-themed music video, an independent artist project. Direction, editing and VFX by Jovith Tellis, including AI-assisted environment replacement.", category: "AI videos", additionalCategories: ["Music Videos"], youtubeUrl: "https://www.youtube.com/watch?v=WCeND4na118", imageSrc: "https://i.ytimg.com/vi/WCeND4na118/hqdefault.jpg" },
   { title: "Internet Monster", description: "Skytrip’s Internet Monster brings 2D animation and music together in a vibrant, surreal video that fuses bold visuals with an electrifying soundscape.", category: "Music Videos", youtubeUrl: "https://youtu.be/jOYaRP9UCdQ?si=sOaeeVui7U4VMK16", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Internet%20monster.png" },
   { title: "Gelo re Gelo", description: "Gelo Re Gelo by Godgodo, directed by Jovith Tellis, is an independent artist project and vibrant in-house production that blends local textures and cinematic energy to bring the song’s coastal vibe to life.", category: "Music Videos", youtubeUrl: "https://youtu.be/EcRRVC9K5c8?si=g19ehMl-u_YC-c90", imageSrc: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1000" },
   { title: "Airo", description: "Airo’s brand video combines sleek 3D design and dynamic animation to showcase the brand’s innovation and vision with a modern cinematic touch.", category: "Brand videos", youtubeUrl: "https://youtu.be/CUGA17iEqFk?si=NoQwfSVISbjzU4zb", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Airo%20brand%20video.png" },
@@ -34,9 +36,7 @@ const allProjects = [
   { title: "Climaty - Best startup awards", description: "Climaty’s awards submission video uses motion graphics to spotlight its innovation, impact, and journey as one of the best emerging startups.", category: "Motion Graphics", youtubeUrl: "https://youtu.be/wFK32D_19VQ?si=0LiuNnU6-WhnMWDU", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Opella%20Climaty.png" },
   { title: "Turbostart 5 years", description: "Turbostart’s 5-year anniversary video blends bold typography and motion graphics with a glowing orb motif to celebrate innovation and growth.", category: "Motion Graphics", youtubeUrl: "https://youtu.be/lXipkobD3Lc?si=pqgYnmNAMKq65SvL", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Turbostart%20typography.png" },
   { title: "Turbostart Launch", description: "Turbostart’s launch video showcases its capabilities through polished visuals and compelling storytelling, positioning the brand as a driver of innovation and growth.", category: "Motion Graphics", youtubeUrl: "https://youtu.be/fi7tWjzsKCU?si=df4Pji5AElWoxBat", imageSrc: "https://raw.githubusercontent.com/jovithtellis/portfolio-thumbnails/main/Turbostart%20launch.png" },
-  { title: "Ful", description: "Godgodo's vampire-themed music video, an independent artist project. Direction, editing and VFX by Jovith Tellis, including AI-assisted environment replacement.", category: "AI videos", youtubeUrl: "https://www.youtube.com/watch?v=WCeND4na118", imageSrc: "https://i.ytimg.com/vi/WCeND4na118/hqdefault.jpg" },
   { title: "Running Running", description: "Godgodo x Ryo independent music video, directed and co-edited by Jovith Tellis. The official video has surpassed 2 million YouTube views.", category: "Music Videos", youtubeUrl: "https://www.youtube.com/watch?v=V0UE85uOV5E", imageSrc: "https://i.ytimg.com/vi/V0UE85uOV5E/hqdefault.jpg" },
-  { title: "Ye Re Ye Re", description: "Godgodo independent music video, directed and co-edited by Jovith Tellis. The official video has surpassed 1 million YouTube views.", category: "Music Videos", youtubeUrl: "https://www.youtube.com/watch?v=jDTG6JVHrng", imageSrc: "https://i.ytimg.com/vi/jDTG6JVHrng/hqdefault.jpg" },
   { title: "Ami Dogi Sezara (Live)", description: "Godgodo independent live performance video. Editing and guitar performance by Jovith Tellis. The official video has surpassed 1 million YouTube views.", category: "Music Videos", youtubeUrl: "https://www.youtube.com/watch?v=O2HQ_qBRIyQ", imageSrc: "https://i.ytimg.com/vi/O2HQ_qBRIyQ/hqdefault.jpg" }
 ];
 
@@ -62,7 +62,7 @@ const FilteredWork = () => {
   
   const filteredProjects = filter === "All" 
     ? allProjects 
-    : allProjects.filter(project => project.category === filter);
+    : allProjects.filter(project => project.category === filter || project.additionalCategories?.includes(filter));
     
   const displayedProjects = filteredProjects.slice(0, visibleProjects);
   const hasMoreProjects = filteredProjects.length > visibleProjects;
@@ -272,7 +272,7 @@ const FilteredWork = () => {
 
                     {/* Text Content Section */}
                     <div className="lg:col-span-2 flex flex-col justify-center order-2 lg:order-2">
-                      <p className="text-sm text-gray-400 mb-2">{project.category}</p>
+                      <p className="text-sm text-gray-400 mb-2">{[project.category, ...(project.additionalCategories ?? [])].join(" · ")}</p>
                       <h3 className="text-xl md:text-2xl lg:text-3xl font-medium mb-3 text-white">
                         <span className="text-gray-500 mr-2">→</span>
                         {project.title}
